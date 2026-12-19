@@ -1,0 +1,179 @@
+Se presentan los resultados de los experimentos con \textbf{tablas y gráficas}. Los datos se registraron automáticamente en archivos CSV por los programas de C++, y las gráficas se generaron mediante scripts de Python (\texttt{plot\_generator.py}). Esto permite \textbf{replicar los experimentos en otra infraestructura}: basta con ejecutar los programas y los scripts correspondientes para obtener las mismas visualizaciones.
+
+\newpage
+\subsubsection{Algoritmos de ordenamiento}
+\begin{itemize}
+    \item \textbf{Variables medidas:} tiempo de ejecución (microsegundos) y memoria utilizada (bytes).
+    \item \textbf{Variables controladas:} tamaño de entrada (n), vectores de largo n entregados a los algoritmos de ordenamiento.
+    \item Se compararon los algoritmos: \textit{InsertionSort}, \textit{MergeSort}, \textit{QuickSort}, \textit{PandaSort} y \textit{StdSort}.
+    \item Las gráficas muestran \textbf{valores experimentales} obtenidos (tiempo y memoria).
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.55\textwidth]{../code/sorting/data/plots/all_sorts_vs_n.png}
+    \caption{Comparación de tiempo de ejecución de algoritmos de Sorting con n variable.}
+    \label{fig:sorting_time}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.55\textwidth]{../code/sorting/data/plots/comparison_memory.png}
+    \caption{Comparación de memoria utilizada por algoritmos de Sorting para $n=100.000$.}
+    \label{fig:sorting_memory}
+\end{figure}
+
+{\small
+\textbf{Observaciones:} se aprecia que \textit{InsertionSort} es mucho más lento en vectores grandes, mientras \textit{StdSort} y \textit{MergeSort} tienen tiempos significativamente más bajos. La memoria utilizada no es consistente con la complejidad teórica de cada algoritmo: $O(1)$ para \textit{InsertionSort}, $O(n)$ para \textit{MergeSort} y $O(\log n)$ para \textit{QuickSort}. Esta discrepancia se debe a la mala aproximación utilizada en el cálculo de memoria en la implementación del código.
+}
+
+\subsubsection{Multiplicación de matrices}
+\begin{itemize}
+    \item \textbf{Variables medidas:} tiempo de ejecución (microsegundos) y memoria utilizada (bytes).
+    \item \textbf{Variables controladas:} tamaño de entrada (n), matrices binarias cuadradas de nxn entregados a los algoritmos de ordenamiento.
+    \item Se compararon los métodos \textit{Naive} y \textit{Strassen}.
+    \item Las gráficas muestran \textbf{valores experimentales} obtenidos (tiempo y memoria).
+\end{itemize}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.55\textwidth]{../code/matrix_multiplication/data/plots/all_algorithms_vs_n.png}
+    \caption{Comparación de tiempo de ejecución (Naive vs Strassen).}
+    \label{fig:matrix_time}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.55\textwidth]{../code/matrix_multiplication/data/plots/comparison_memory.png}
+    \caption{Comparación de memoria utilizada (Naive vs Strassen) para $n=512$.}
+    \label{fig:matrix_memory}
+\end{figure}
+
+{\small
+\textbf{Observaciones:} se aprecia que \textit{Naive} es más lento en matrices mayores a 512, mientras que en valores mas bajos,  \textit{Naive} y \textit{Strassen} tienen relativamente iguales. La memoria utilizada para estos algoritmos es completamente teorica y no obtenida experimentalmente: $O(n^2)$ para ambos. Este problema se debe a una aproximación utilizada en el cálculo de memoria en la implementación del código.
+}
+
+\newpage
+Mas graficas generadas a partir de la ejecucion del programa:
+
+\begin{figure}[!ht]
+    \centering
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{code/sorting/data/plots/comparison_t100.png}
+        \caption*{n=100}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{code/sorting/data/plots/comparison_t1000.png}
+        \caption*{n=1.000}
+    \end{minipage}
+
+    \vspace{0.45cm}
+
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{code/sorting/data/plots/comparison_t10000.png}
+        \caption*{n=10.000}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{code/sorting/data/plots/comparison_t50000.png}
+        \caption*{n=50.000}
+    \end{minipage}
+
+    \vspace{0.45cm}
+
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{code/sorting/data/plots/comparison_t100000.png}
+        \caption*{n=100.000}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{code/sorting/data/plots/InsertionSort_vs_n.png}
+        \caption*{InsertionSort vs n}
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[!ht]
+    \centering
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{code/sorting/data/plots/MergeSort_vs_n.png}
+        \caption*{MergeSort vs n}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{code/sorting/data/plots/PandaSort_vs_n.png}
+        \caption*{PandaSort vs n}
+    \end{minipage}
+
+    \vspace{0.45cm}
+
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{code/sorting/data/plots/QuickSort_vs_n.png}
+        \caption*{QuickSort vs n}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{code/sorting/data/plots/StdSort_vs_n.png}
+        \caption*{StdSort vs n}
+    \end{minipage}
+    
+    \vspace{0.45cm}
+
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{code/matrix_multiplication/data/plots/comparison_t64.png}
+        \caption*{$n\times n$ = $64^2$}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{code/matrix_multiplication/data/plots/comparison_t128.png}
+        \caption*{$n\times n$ = $128^2$}
+    \end{minipage}
+
+    \vspace{0.4cm}
+
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{code/matrix_multiplication/data/plots/comparison_t256.png}
+        \caption*{$n\times n$ = $256^2$}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{code/matrix_multiplication/data/plots/comparison_t512.png}
+        \caption*{$n\times n$ = $512^2$}
+    \end{minipage}
+\end{figure}
+
+\newpage
+\subsection{Reproducibilidad}
+\begin{itemize}
+    \item Los datos generados se encuentran en:
+    \begin{itemize}
+        \item \texttt{code/sorting/data/measurements/results.csv}
+        \item \texttt{code/matrix\_multiplication/data/measurements/results.csv}
+    \end{itemize}
+    \item Las gráficas que se generan automáticamente desde los scripts:
+    \begin{itemize}
+        \item \texttt{code/sorting/spripts/plot\_generator.py}
+        \item \texttt{code/matrix\_multiplication/spripts/plot\_generator.py}
+    \end{itemize}
+    \item Estan en las direcciones:
+    \begin{itemize}
+        \item \texttt{code/sorting/data/plots}
+        \item \texttt{code/matrix\_multiplication/data/plots}
+    \end{itemize}
+    \item Para replicar los experimentos en otra infraestructura, se debe ejecutar \texttt{sorting.cpp} y \texttt{matrix\_multiplication.cpp} (compilados con \texttt{g++}) y luego los scripts de Python correspondientes, terminal de Ubuntu 24.04.3 LTS, ir a carpeta la cual se quiere ejecutar el make, usar: {make run} para su ejecucion
+    \item Si quiere probar con inputs especificos debe necesariamente cambiar el archivo sorting.cpp para quitar los casos de pruebas aleatorios y poner el de su gusto
+\end{itemize}

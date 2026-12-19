@@ -1,0 +1,11 @@
+Los casos de prueba se generaron siguiendo los scripts entregados en el enunciado:
+
+Ordenamiento: vectores de tamaño variable (n= 100, 1000, 10000, 50000, 100000), generados aleatoriamente con valores enteros en un rango predefinido. Para cada tamaño se generaron varias instancias para capturar la variabilidad de los tiempos, de todas maneras, el trabajo experimental es facilemente replicable de manera no automatizada (manualmente ejecutando la ejecucion a traves de la terminal).
+
+Multiplicación de matrices: matrices cuadradas de tamaño n×n, con n potencias de 2 para Strassen, y valores enteros aleatorios. Se utilizaron matrices con dimensiones de n=128 para lograr permitir observar diferencias de rendimiento entre los algoritmos naïve y Strassen.
+
+Comentarios críticos:
+
+Los datasets son suficientes para comparar la eficiencia de los algoritmos, ya que incluyen entradas tanto grandes como chicas que permiten que se note la diferencia entre complejidades $O(n^2)$, $O(n \log n)$ y $O(n^{\log_2 7})$, esto se vera mas a fondo con el manejo de los graficos experimentales.
+
+No se consideraron otros casos de prueba fuera de los entregados, para asegurar replicabilidad.
